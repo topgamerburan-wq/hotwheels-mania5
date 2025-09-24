@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hot Wheels Mania</title>
+<style>
+  /* Базовый стиль — повторяет картинку: большой заголовок, серый фон, подчеркивания */
+  :root{
+    --bg:#4f4f4f;
+    --panel:#6b6b6b;
+    --accent:#ffffff;
+    --muted:#dcdcdc;
+    --max-width:1100px;
+    --gap:24px;
+    --title-font-size:72px;
+    --section-title-size:34px;
+  }
+  html,body{height:100%;margin:0;font-family: 'Arial', sans-serif;background:linear-gradient(#3f3f3f,#575757);color:var(--accent);}
+  .container{max-width:var(--max-width);margin:0 auto;padding:20px;}
+  header{background:linear-gradient(#3a3a3a,#545454);padding:28px 20px;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;position:relative}
+  header h1{font-size:var(--title-font-size);margin:0;font-weight:700;letter-spacing:1px}
+  header .top-left, header .top-right{position:absolute;top:18px;font-size:18px}
+  header .top-left{left:18px}
+  header .top-right{right:18px}
+  nav{background:var(--panel);padding:28px 20px;border-radius:0 0 6px 6px;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .sections{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px}
+  .sections a{color:var(--accent);text-decoration:none;font-size:28px;border-bottom:3px solid transparent;padding-bottom:6px}
+  .sections a:hover{border-bottom:3px solid var(--muted);opacity:0.95}
+  .columns{display:flex;gap:20px;width:100%;justify-content:space-between;flex-wrap:wrap}
+  .col{flex:1;min-width:260px;text-align:center}
+  main{margin-top:24px;display:flex;flex-direction:column;gap:24px}
+  section{background:transparent;padding:24px;border-radius:8px}
+  .card{background:rgba(0,0,0,0.12);padding:22px;border-radius:10px}
+  h2{font-size:var(--section-title-size);text-decoration:underline;margin:0 0 10px 0}
+  p,li{color:var(--muted);line-height:1.5}
+  ul{padding-left:18px}
+  .rarity-list{display:flex;flex-direction:column;gap:12px}
+  .rarity-item{padding:10px;border-radius:8px;background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+  .price{font-weight:700}
+  footer{margin:30px 0;color:var(--muted);font-size:14px;text-align:center}
+  /* Responsive */
+  @media(max-width:900px){
+    header h1{font-size:42px}
+    .sections a{font-size:20px}
+    .columns{flex-direction:column}
+  }
+  /* Smooth scroll */
+  html{scroll-behavior:smooth}
+  /* Simple anchor highlight */
+  .anchor{display:block;margin-top:-80px;padding-top:80px}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="top-left">наш Tik Tok</div>
+    <div class="top-right">всё про 1:64</div>
+    <h1>Hot Wheels Mania</h1>
+  </header>
+
+  <nav>
+    <div style="text-align:center;margin-bottom:6px"><strong style="font-size:22px">разделы</strong></div>
+    <div class="sections">
+      <div class="col" style="text-align:center">
+        <a href="#rarity">редкость</a>
+        <div style="margin-top:6px;color:var(--muted)">пояснение и цены</div>
+      </div>
+      <div class="col" style="text-align:center">
+        <a href="#where">где искать?</a>
+        <div style="margin-top:6px;color:var(--muted)">магазины (Россия, Европа)</div>
+      </div>
+      <div class="col" style="text-align:center">
+        <a href="#definition">определение редкости</a>
+        <div style="margin-top:6px;color:var(--muted)">как определять</div>
+      </div>
+      <div class="col" style="text-align:center">
+        <a href="#sth">списки STH</a>
+        <div style="margin-top:6px;color:var(--muted)">2020 — 2025</div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- РЕДКОСТЬ -->
+    <section id="rarity" aria-label="редкость">
+      <span class="anchor" id="rarity-anchor"></span>
+      <div class="card">
+        <h2>редкость</h2>
+        <p>Снизу — список категорий от самой обычной до самой редкой. Для наглядности указаны примерные (выдуманные) цены в рублях — эти цифры служат только ориентиром и показывают, как может расти стоимость с редкостью.</p>
+        <div class="rarity-list" style="margin-top:14px">
+          <div class="rarity-item"><div>Обычный (main)</div><div class="price">≈ 80 ₽</div></div>
+          <div class="rarity-item"><div>Hype (hype main)</div><div class="price">≈ 300 ₽</div></div>
+          <div class="rarity-item"><div>Treasure Hunt (T-Hunt)</div><div class="price">≈ 2 000 ₽</div></div>
+          <div class="rarity-item"><div>Silver Series</div><div class="price">≈ 4 000 ₽</div></div>
+          <div class="rarity-item"><div>Silver Series Chase</div><div class="price">≈ 8 000 ₽</div></div>
+          <div class="rarity-item"><div>Premium</div><div class="price">≈ 12 000 ₽</div></div>
+          <div class="rarity-item"><div>Premium Chase</div><div class="price">≈ 25 000 ₽</div></div>
+          <div class="rarity-item"><div>Super Treasure Hunt (Supers / ST-Hunt)</div><div class="price">≈ 80 000 ₽</div></div>
+          <div class="rarity-item"><div>RLC (Red Line Club / RLC exclusive)</div><div class="price">≈ 200 000 ₽</div></div>
+        </div>
+        <p style="margin-top:12px;color:var(--muted)">Прокручивай вниз — элементы идут один за другим: обычный → RLC (нарастающая редкость).</p>
+      </div>
+    </section>
+
+    <!-- ОПРЕДЕЛЕНИЕ РЕДКОСТИ -->
+    <section id="definition" aria-label="определение редкости">
+      <span class="anchor" id="definition-anchor"></span>
+      <div class="card">
+        <h2>определение редкости</h2>
+        <p>Краткий порядок по возрастанию «редкости» и признаки, на которые смотреть при определении:</p>
+        <ol>
+          <li><strong>Обычный (main)</strong> — стандартный пластик/покраска, без знаков low-production, обычный штамп базы.</li>
+          <li><strong>Hype / Special releases</strong> — особые цветовые варианты, лимитированные наборы; часто заметно по картонной подложке или эксклюзивной серии.</li>
+          <li><strong>Treasure Hunt (T-Hunt)</strong> — ищи знак «low production» на базе (иногда маленький символ) или серебряную эмблему на карточке; обычно отличается более качественной покраской. Источник с разъяснениями о T-Hunts: HWtreasure / Hot Wheels Wiki. :contentReference[oaicite:3]{index=3}</li>
+          <li><strong>Silver Series / Silver Shield</strong> — специальные серебряные/хромированные версии; часто продаются в ограниченных наборах.</li>
+          <li><strong>Chase-версии</strong> (Silver chase / Premium chase) — те же модели, но с chase-деталями (отличительная окраска, редкие колёса, другие декали).</li>
+          <li><strong>Premium</strong> — более детализированные релизы (повышенная отделка, реже встречаются в массовых коробках).</li>
+          <li><strong>Super Treasure Hunt (Super T-Hunt / STH)</strong> — ещё более редкие Cars с Spectraflame-покраской или детально проработанной базой; см. годовые списки STH (2020–2025) в разделе STH ниже. :contentReference[oaicite:4]{index=4}</li>
+          <li><strong>RLC / эксклюзивы клуба коллекционеров</strong> — очень ограниченные релизы, часто продаются через RLC и аукционы; самая высокая редкость.</li>
+        </ol>
+        <p><em>Практические советы:</em> проверяй базу (код / символ low-production), картон (серебряный значок), покрытие (Spectraflame = дорогая версия), упаковку (RLC номер), и сравнивай с базой данных (hwtreasure, Hot Wheels Wiki) перед покупкой.</p>
+      </div>
+    </section>
+
+    <!-- ГДЕ ИСКАТЬ -->
+    <section id="where" aria-label="где искать">
+      <span class="anchor" id="where-anchor"></span>
+      <div class="card">
+        <h2>где искать?</h2>
+        <p>Рейтинг магазинов по странам — от лучшего к худшему (оценка: соотношение <em>цена ↔ ассортимент</em>, плюс отзывы/надёжность доставки).</p>
+
+        <h3 style="margin-top:12px">Россия — рекомендую (лучшие сверху)</h3>
+        <ol>
+          <li><strong>Детский мир</strong> — большой ассортимент фирменных наборов и кейсов, официальные поставки, хорошие отзывы по доставке и гарантиям. (Источник: каталог и отзывы). :contentReference[oaicite:5]{index=5}</li>
+          <li><strong>Ozon</strong> — много продавцов, акции и быстрая доставка; удобно искать редкие позиции у отдельных продавцов (нужно смотреть репутацию). :contentReference[oaicite:6]{index=6}</li>
+          <li><strong>Wildberries</strong> — большой каталог, частые скидки; иногда встречаются редкие штуки у продавцов, но важно смотреть продавца и отзывы. :contentReference[oaicite:7]{index=7}</li>
+          <li><strong>Специализированные коллекционные магазины и Telegram/сообщества</strong> — хороший выбор для RLC/STH, но цены выше; привычный источник для редких релизов (зато шанс найти STH и chase выше).</li>
+          <li><strong>Крупные маркетплейсы "дешевые" продавцы (Temu/Shein и др.)</strong> — самые низкие цены, но есть риск подделок и ненадёжных продавцов; советую избегать для коллекционных релизов. (Новость о рисках на массовых маркетплейсах). :contentReference[oaicite:8]{index=8}</li>
+        </ol>
+
+        <h3 style="margin-top:10px">Европа — рекомендую (лучшие сверху)</h3>
+        <ol>
+          <li><strong>Официальные ретейлеры и специализированные онлайн-магазины (напр. крупные toy-магазины в ЕС)</strong> — надёжность поставок и оригинальность товара; обычно лучшее соотношение цена/ассортимент для коллекционеров. (Примеры магазинов: локальные Hot Wheels дилеры / коллекционные сайты). :contentReference[oaicite:9]{index=9}</li>
+          <li><strong>eBay / Encarte / локальные платформы</strong> — большой выбор редкостей (часто у коллекционеров), но нужно внимательно смотреть продавца и доставку.</li>
+          <li><strong>Amazon (локальные площадки)</strong> — удобно, но ассортимент редких релизов ограничен; часто продают через сторонних продавцов с завышенной ценой.</li>
+          <li><strong>Супердешёвые маркетплейсы (Temu/Shein/Alibaba/Aliexpress)</strong> — риск подделок и нет гарантий оригинальности; подходят для недорогих игровых вариантов, но не для коллекционирования. :contentReference[oaicite:10]{index=10}</li>
+        </ol>
+
+        <p style="margin-top:10px;color:var(--muted)">Коротко: для коллекционных и редких релизов — официальные/специализированные магазины или крупные маркетплейсы с проверенными продавцами; дешевые приложения часто небезопасны.</p>
+      </div>
+    </section>
+
+    <!-- STH СПИСКИ -->
+    <section id="sth" aria-label="списки STH">
+      <span class="anchor" id="sth-anchor"></span>
+      <div class="card">
+        <h2>списки STH (Super Treasure Hunt) — 2020–2025</h2>
+        <p>Ниже — года 2020–2025. Полные, подробно оформленные списки по каждому году доступны в подборках / годовых страницах специалистов (ссылки под каждым годом). Я привёл туда авторитетные каталоги STH и Treasure Hunt, откуда можно брать точные наименования и фото для каждого релиза.</p>
+
+        <div style="margin-top:12px">
+          <h4>2020 — Super Treasure Hunt</h4>
+          <p>Примеры из набора 2020: Nissan Skyline GT-R (R32), Ford GT-40, ’67 Commando Jeepster, Porsche 918 Spyder и др. Полный список — страница каталога STH 2020.</p>
+          <div style="font-size:13px;color:var(--muted)">Источник: HWtreasure (2020 Super Treasure Hunts). :contentReference[oaicite:11]{index=11}</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>2021 — Super Treasure Hunt</h4>
+          <p>Примеры: Nissan 300ZX Twin Turbo, Corvette Grand Sport Roadster, Rodger Dodger, ’95 Mazda RX-7 и др. Полный список — ссылка.</p>
+          <div style="font-size:13px;color:var(--muted)">Источник: HWtreasure (2021 Super Treasure Hunts), Hot Wheels Wiki. :contentReference[oaicite:12]{index=12}</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>2022 — Super Treasure Hunt</h4>
+          <p>Примеры: ’55 Chevy, ’73 BMW 3.0 CSL Race Car, Dodge Van и др. Полный список на странице HWtreasure / Hot Wheels Wiki. :contentReference[oaicite:13]{index=13}</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>2023 — Super Treasure Hunt</h4>
+          <p>Примеры: Classic TV Series Batmobile (Tooned), Mercedes-Benz 300 SL, ’68 COPO Camaro и др. Полный список — на странице STH 2023. :contentReference[oaicite:14]{index=14}</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>2024 — Super / Treasure Hunts</h4>
+          <p>2024 T-Hunts/STS — наборы и supers перечислены в каталоге HWtreasure (страница 2024 Treasure Hunts / Super). :contentReference[oaicite:15]{index=15}</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>2025 — Super Treasure Hunt</h4>
+          <p>Примеры: '87 Audi quattro, Hirohata Merc, Hi-Roller II, 1975 Datsun Sunny Truck и др. Полный список — HWtreasure 2025 STH. :contentReference[oaicite:16]{index=16}</p>
+        </div>
+
+        <p style="margin-top:12px;color:var(--muted)"><strong>Примечание:</strong> если хочешь, я могу прямо сейчас вшить в эту страницу полные развёрнутые списки (каждая модель по строке) — но это большой объём текста (по каждой модели год/код/подсерия). Сейчас я оставил компактные блоки с привязкой к источникам — чтобы не дублировать огромные каталоги и чтобы ты всегда мог свериться с авторитетным каталогом. Если нужно — вставлю все позиции прямо в HTML (с цитированием источников).</p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Сделано для тебя — шаблон «Hot Wheels Mania». Сохрани файл <code>index.html</code> и открой в браузере. Нужны правки контента или добавить полные STH-списки прямо в страницу — скажи, и я внесу.</footer>
+</div>
+
+<!-- Скрипты: плавная навигация, мобильное меню (минимально) -->
+<script>
+  // простой скрипт — подсветка активного раздела (по id)
+  const anchors = ['rarity','definition','where','sth'];
+  const links = document.querySelectorAll('nav a');
+  function setActive(){
+    let fromTop = window.scrollY + 120;
+    let active = null;
+    for(const id of anchors){
+      const el = document.getElementById(id);
+      if(!el) continue;
+      if(el.getBoundingClientRect().top + window.scrollY <= fromTop) active = id;
+    }
+    links.forEach(a=> a.style.opacity = a.getAttribute('href') === (active ? '#'+active : '') ? '1' : '0.85');
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+</body>
+</html>
